@@ -11,7 +11,24 @@ const tasks = [
 ]
 
 router.get('/', (req, res) => {
-  res.json(tasks)
+  const { title, status, priority } = req.query
+
+  let result = [...tasks]
+
+  if (title) {
+    const search = title.toString().toLowerCase().trim()
+    result = result.filter(t => t.title.toLowerCase().includes(search))
+  }
+  if (status) {
+    const s = status.toString().toLowerCase().trim()
+    result = result.filter(t => t.status.toLowerCase() === s)
+  }
+  if (priority) {
+    const p = priority.toString().toLowerCase().trim()
+    result = result.filter(t => t.priority.toLowerCase() === p)
+  }
+
+  res.json(result)
 })
 
 router.post('/', (req, res) => {
